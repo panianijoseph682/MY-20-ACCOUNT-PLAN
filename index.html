@@ -11,11 +11,13 @@ header{background:linear-gradient(135deg,#101a2b,#203b5b);color:white;padding:42
 main{max-width:1120px;margin:-32px auto 48px;padding:0 18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #17243a0b}.stat{padding:20px}.stat span{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}.stat strong{display:block;font-size:clamp(23px,4vw,32px);margin-top:5px;color:var(--navy)}.stat small{color:var(--muted)}
 .panel{margin-top:18px;padding:22px}.panel h2{font-size:19px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 16px;font-size:13px}.progress{height:9px;background:#e9eef5;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c59b4a,#e9ce8f)}
 .toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:20px 0 12px}.toolbar input{border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit;min-width:220px;max-width:100%}.pill{font-size:12px;color:#516176;background:#f1f5f9;padding:7px 10px;border-radius:20px}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}.calendar-head strong{font-size:18px;color:var(--navy)}.cal-nav{display:flex;gap:8px}.cal-nav button{border:1px solid var(--line);background:#f7f9fc;border-radius:9px;padding:8px 12px;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal-week{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#8190a3;text-align:center;font-weight:800;padding:6px 0}.cal-day{min-height:76px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:7px;min-width:0}.cal-day.empty{background:#f8fafc;border-style:dashed}.cal-day .num{font-size:12px;font-weight:800;color:#42526a}.cal-event{display:block;margin-top:5px;padding:3px 4px;border-radius:5px;background:#fff4dd;color:#79591e;font-size:10px;font-weight:750;line-height:1.25;overflow-wrap:anywhere}.cal-event.end{background:#eaf3fb;color:#315c7e}.cal-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:11px}.cal-legend span{display:flex;align-items:center;gap:5px}.dot{width:8px;height:8px;border-radius:3px;background:#fff4dd;border:1px solid #ead4a8}.dot.end{background:#eaf3fb;border-color:#cbddeb}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:820px;background:white}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f7f9fc;color:#58677c;text-transform:uppercase;font-size:10px;letter-spacing:.08em}th:nth-child(3){background:#fff8e9}th:nth-child(4){background:#eef4fb}th:nth-child(5){background:#edf8f3}td:first-child{font-weight:750;color:#14243b}td:nth-child(3){background:#fffdf7}td:nth-child(4){background:#f8fbff}td:nth-child(5){background:#f5fbf7}.money{font-variant-numeric:tabular-nums}.surplus{color:var(--green);font-weight:750}tbody tr:hover td{filter:brightness(.985)}
 .notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}.notes ul{margin:10px 0 0;padding-left:19px;color:#475569}.notice{background:#fff9ed;border:1px solid #f1dfba;border-radius:12px;padding:16px;color:#684b1b;font-size:13px}.footer{color:#8190a3;text-align:center;font-size:12px;padding:24px 0 36px}
 @media(max-width:650px){
  .stats{grid-template-columns:1fr}.stat{padding:16px}.panel{padding:16px}.notes{grid-template-columns:1fr}header{padding-top:32px}
  .toolbar{align-items:stretch}.toolbar input{width:100%;min-width:0}.toolbar .pill{align-self:flex-start}
+ .cal-grid{gap:3px}.cal-day{min-height:66px;padding:4px;border-radius:7px}.cal-day .num{font-size:11px}.cal-event{font-size:8px;padding:2px;margin-top:4px}.cal-week{font-size:8px}
  .table-wrap{overflow:visible;border:0;border-radius:0;background:transparent}
  table{min-width:0;width:100%;display:block;background:transparent}thead{display:none}tbody{display:grid;gap:11px}
  tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #17243a08;padding:11px}
@@ -38,6 +40,11 @@ main{max-width:1120px;margin:-32px auto 48px;padding:0 18px}.stats{display:grid;
 <div class="stat"><span>Combined net target</span><strong>$50,000</strong><small>20 × $2,500</small></div>
 </section>
 <section class="panel"><h2>Plan overview</h2><p class="sub">The schedule below reproduces the supplied account sequence and projected carried-forward balances.</p><div class="progress"><i></i></div><div class="toolbar"><span class="pill">30% deduction on new gross accumulation</span><span class="pill">Previous net surplus carried forward</span></div></section>
+<section class="panel" id="calendar"><h2>Account schedule calendar</h2><p class="sub">Browse the months to see when each account's planned collection period begins and ends.</p>
+<div class="calendar-head"><strong id="month-label">December 2026</strong><div class="cal-nav"><button type="button" id="prev-month" aria-label="Previous month">‹</button><button type="button" id="next-month" aria-label="Next month">›</button></div></div>
+<div class="cal-grid" id="calendar-grid" aria-live="polite"></div>
+<div class="cal-legend"><span><i class="dot"></i> Account period begins / active</span><span><i class="dot end"></i> Account period ends</span></div>
+</section>
 <section class="panel"><h2>20-account schedule</h2><p class="sub">Search by account name or date. On phones, each account is displayed as a clear, easy-to-read card.</p>
 <div class="toolbar"><input id="search" type="search" placeholder="Search accounts or dates…" aria-label="Search accounts"><span class="pill" id="count">Showing 20 accounts</span></div>
 <div class="table-wrap"><table><thead><tr><th># / Account</th><th>Plan dates</th><th>Daily collection</th><th>Projected net balance</th><th>Surplus over $2,500</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -50,29 +57,46 @@ main{max-width:1120px;margin:-32px auto 48px;padding:0 18px}.stats{display:grid;
 </main>
 <script>
 const data=[
-["YS5","20 Dec 2026 – 11 Jan 2027","$71","$2,557.00","$57.00"],
-["YS6 upgrade","12 Jan – 16 Feb 2027","$140","$2,605.00","$105.00"],
-["YS5-1","23 Feb 2027","$211","$2,531.90","$31.90"],
-["YS5-2","24 Mar 2027","$282","$2,661.80","$161.80"],
-["YS5-3","18 Apr – 2 May 2027","$353","$2,696.50","$196.50"],
-["YS5-4","9 – 19 May 2027","$424","$2,634.60","$134.60"],
-["YS5-5","26 May – 6 Jun 2027","$495","$2,623.80","$123.80"],
-["YS5-6","13 – 21 Jun 2027","$566","$2,564.70","$64.70"],
-["YS5-7","28 Jun – 5 Jul 2027","$637","$2,803.80","$303.80"],
-["YS5-8","12 – 19 Jul 2027","$708","$2,845.50","$345.50"],
-["YS5-9","26 Jul – 1 Aug 2027","$779","$2,590.40","$90.40"],
-["YS5-10","8 – 12 Aug 2027","$850","$2,534.10","$34.10"],
-["YS5-11","19 – 24 Aug 2027","$921","$2,676.60","$176.60"],
-["YS5-12","31 Aug – 5 Sep 2027","$992","$3,017.90","$517.90"],
-["YS5-13","12 – 15 Sep 2027","$1,063","$3,558.00","$1,058.00"],
-["YS5-14","22 – 27 Sep 2027","$1,134","$4,296.90","$1,796.90"],
-["YS5-15","4 – 6 Oct 2027","$1,205","$5,234.60","$2,734.60"],
-["YS5-16","13 – 17 Oct 2027","$1,276","$6,371.10","$3,871.10"],
-["YS5-17","24 – 26 Oct 2027","$1,347","$7,706.40","$5,206.40"],
-["YS5-18","2 – 4 Nov 2027","$1,418","$9,240.50","$6,740.50"]
+["YS5","20 Dec 2026 – 11 Jan 2027","$71","$2,557.00","$57.00","2026-12-20","2027-01-11"],
+["YS6 upgrade","12 Jan – 16 Feb 2027","$140","$2,605.00","$105.00","2027-01-12","2027-02-16"],
+["YS5-1","23 Feb 2027","$211","$2,531.90","$31.90","2027-02-23","2027-02-23"],
+["YS5-2","24 Mar 2027","$282","$2,661.80","$161.80","2027-03-24","2027-03-24"],
+["YS5-3","18 Apr – 2 May 2027","$353","$2,696.50","$196.50","2027-04-18","2027-05-02"],
+["YS5-4","9 – 19 May 2027","$424","$2,634.60","$134.60","2027-05-09","2027-05-19"],
+["YS5-5","26 May – 6 Jun 2027","$495","$2,623.80","$123.80","2027-05-26","2027-06-06"],
+["YS5-6","13 – 21 Jun 2027","$566","$2,564.70","$64.70","2027-06-13","2027-06-21"],
+["YS5-7","28 Jun – 5 Jul 2027","$637","$2,803.80","$303.80","2027-06-28","2027-07-05"],
+["YS5-8","12 – 19 Jul 2027","$708","$2,845.50","$345.50","2027-07-12","2027-07-19"],
+["YS5-9","26 Jul – 1 Aug 2027","$779","$2,590.40","$90.40","2027-07-26","2027-08-01"],
+["YS5-10","8 – 12 Aug 2027","$850","$2,534.10","$34.10","2027-08-08","2027-08-12"],
+["YS5-11","19 – 24 Aug 2027","$921","$2,676.60","$176.60","2027-08-19","2027-08-24"],
+["YS5-12","31 Aug – 5 Sep 2027","$992","$3,017.90","$517.90","2027-08-31","2027-09-05"],
+["YS5-13","12 – 15 Sep 2027","$1,063","$3,558.00","$1,058.00","2027-09-12","2027-09-15"],
+["YS5-14","22 – 27 Sep 2027","$1,134","$4,296.90","$1,796.90","2027-09-22","2027-09-27"],
+["YS5-15","4 – 6 Oct 2027","$1,205","$5,234.60","$2,734.60","2027-10-04","2027-10-06"],
+["YS5-16","13 – 17 Oct 2027","$1,276","$6,371.10","$3,871.10","2027-10-13","2027-10-17"],
+["YS5-17","24 – 26 Oct 2027","$1,347","$7,706.40","$5,206.40","2027-10-24","2027-10-26"],
+["YS5-18","2 – 4 Nov 2027","$1,418","$9,240.50","$6,740.50","2027-11-02","2027-11-04"]
 ];
 const labels=["Account","Plan dates","Daily collection","Projected net balance","Surplus over $2,500"];
 const body=document.getElementById('rows'), search=document.getElementById('search'), count=document.getElementById('count');
-function render(){const q=search.value.toLowerCase();const rows=data.filter(r=>r.join(' ').toLowerCase().includes(q));body.innerHTML=rows.map(r=>'<tr>'+r.map((v,i)=>'<td class="'+(i>=2?'money ':'')+(i===4?'surplus':'')+'" data-label="'+labels[i]+'">'+(i===0?(data.indexOf(r)+1)+' · '+v:v)+'</td>').join('')+'</tr>').join('');count.textContent='Showing '+rows.length+' of 20 accounts'}
+function render(){const q=search.value.toLowerCase();const rows=data.filter(r=>r.join(' ').toLowerCase().includes(q));body.innerHTML=rows.map(r=>'<tr>'+r.slice(0,5).map((v,i)=>'<td class="'+(i>=2?'money ':'')+(i===4?'surplus':'')+'" data-label="'+labels[i]+'">'+(i===0?(data.indexOf(r)+1)+' · '+v:v)+'</td>').join('')+'</tr>').join('');count.textContent='Showing '+rows.length+' of 20 accounts'}
 search.addEventListener('input',render);render();
+let shownMonth=11,shownYear=2026;
+const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function renderCalendar(){
+ const grid=document.getElementById('calendar-grid');document.getElementById('month-label').textContent=monthNames[shownMonth]+' '+shownYear;
+ const first=new Date(shownYear,shownMonth,1).getDay(),days=new Date(shownYear,shownMonth+1,0).getDate();
+ const week=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let html=week.map(d=>'<div class="cal-week">'+d+'</div>').join('');
+ for(let i=0;i<first;i++)html+='<div class="cal-day empty"></div>';
+ for(let day=1;day<=days;day++){
+  const iso=shownYear+'-'+String(shownMonth+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+  const events=data.filter(r=>iso>=r[5]&&iso<=r[6]);
+  html+='<div class="cal-day"><span class="num">'+day+'</span>'+events.map(r=>'<span class="cal-event '+(iso===r[6]?'end':'')+'" title="'+r[0]+' · '+r[1]+'">'+r[0]+(iso===r[5]?' · Start':iso===r[6]?' · End':'')+'</span>').join('')+'</div>';
+ }
+ grid.innerHTML=html;
+}
+document.getElementById('prev-month').addEventListener('click',()=>{shownMonth--;if(shownMonth<0){shownMonth=11;shownYear--;}renderCalendar()});
+document.getElementById('next-month').addEventListener('click',()=>{shownMonth++;if(shownMonth>11){shownMonth=0;shownYear++;}renderCalendar()});
+renderCalendar();
 </script></body></html>
