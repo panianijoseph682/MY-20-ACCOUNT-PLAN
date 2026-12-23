@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2b"><title>MY 20 ACCOUNT COLLECTION & SAVINGS PLAN 2026–2027</title>
+<style>
+:root{--navy:#101a2b;--ink:#17243a;--muted:#64748b;--line:#e5eaf1;--paper:#f4f7fb;--gold:#d6aa55;--green:#087f5b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#101a2b,#203b5b);color:white;padding:42px 20px 64px}
+.wrap{max-width:1120px;margin:auto}.eyebrow{color:#e5c47f;letter-spacing:.16em;font-size:11px;font-weight:800}.hero h1{font-size:clamp(27px,5vw,44px);line-height:1.12;max-width:800px;margin:12px 0}.hero p{color:#d3ddeb;max-width:680px;margin:0}
+main{max-width:1120px;margin:-32px auto 48px;padding:0 18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #17243a0b}.stat{padding:20px}.stat span{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}.stat strong{display:block;font-size:clamp(23px,4vw,32px);margin-top:5px;color:var(--navy)}.stat small{color:var(--muted)}
+.panel{margin-top:18px;padding:22px}.panel h2{font-size:19px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 16px;font-size:13px}.progress{height:9px;background:#e9eef5;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c59b4a,#e9ce8f)}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:20px 0 12px}.toolbar input{border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit;min-width:220px}.pill{font-size:12px;color:#516176;background:#f1f5f9;padding:7px 10px;border-radius:20px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:820px;background:white}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f7f9fc;color:#58677c;text-transform:uppercase;font-size:10px;letter-spacing:.08em}td:first-child{font-weight:750;color:#14243b}tbody tr:hover{background:#fbfcfe}.money{font-variant-numeric:tabular-nums}.surplus{color:var(--green);font-weight:700}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}.notes ul{margin:10px 0 0;padding-left:19px;color:#475569}.notice{background:#fff9ed;border:1px solid #f1dfba;border-radius:12px;padding:16px;color:#684b1b;font-size:13px}.footer{color:#8190a3;text-align:center;font-size:12px;padding:24px 0 36px}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.stat{padding:16px}.panel{padding:16px}.notes{grid-template-columns:1fr}header{padding-top:32px}}
+</style></head>
+<body>
+<header><div class="wrap hero"><div class="eyebrow">2026 — 2027 · COMPLETE MASTER PLAN</div><h1>MY 20 ACCOUNT COLLECTION &amp; SAVINGS PLAN</h1><p>A clear overview of the 20-account collection schedule, daily collection increases, deductions and carried-forward balances.</p></div></header>
+<main>
+<section class="stats">
+<div class="stat"><span>Accounts in plan</span><strong>20</strong><small>YS5 and YS6 sequence</small></div>
+<div class="stat"><span>Net target per account</span><strong>$2,500</strong><small>As stated in the plan</small></div>
+<div class="stat"><span>Combined net target</span><strong>$50,000</strong><small>20 × $2,500</small></div>
+</section>
+<section class="panel"><h2>Plan overview</h2><p class="sub">The schedule below reproduces the supplied account sequence and projected carried-forward balances.</p><div class="progress"><i></i></div><div class="toolbar"><span class="pill">30% deduction on new gross accumulation</span><span class="pill">Previous net surplus carried forward</span></div></section>
+<section class="panel"><h2>20-account schedule</h2><p class="sub">Search by account name or date. Amounts are shown in the plan's stated currency units.</p>
+<div class="toolbar"><input id="search" type="search" placeholder="Search accounts or dates…" aria-label="Search accounts"><span class="pill" id="count">Showing 20 accounts</span></div>
+<div class="table-wrap"><table><thead><tr><th># / Account</th><th>Plan dates</th><th>Daily collection</th><th>Projected net balance</th><th>Surplus over $2,500</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="panel"><h2>Collection rules</h2><div class="notes"><div><ul>
+<li>YS6 continues collecting throughout every four-day cooling period.</li><li>All existing accounts continue collecting during cooling periods.</li><li>Every new YS5 increases combined daily collection by $71.</li><li>Every new YS5 triggers a stated $375 bonus credited to YS6.</li></ul></div><div><ul>
+<li>Previous net surplus carries forward without another 30% deduction.</li><li>The 30% deduction applies to new gross accumulation.</li><li>Collection continues until combined net savings reach at least $2,500 per account.</li></ul></div></div></section>
+<section class="panel"><h2>Important calculation note</h2><div class="notice">These figures are projections copied from the supplied master plan, not independently verified returns or guaranteed savings. The later account calculations carry earlier surplus forward; from YS5-9 onward, the plan states that the target is already reached during the cooling period. Original dates remain provisional and have not been reconciled with the recalculated collection days. Confirm all fees, bonus eligibility, timing and actual balances independently before relying on this schedule.</div></section>
+<div class="footer">MY 20 ACCOUNT COLLECTION &amp; SAVINGS PLAN · 2026–2027</div>
+</main>
+<script>
+const data=[
+["YS5","20 Dec 2026 – 11 Jan 2027","$71","$2,557.00","$57.00"],
+["YS6 upgrade","12 Jan – 16 Feb 2027","$140","$2,605.00","$105.00"],
+["YS5-1","23 Feb 2027","$211","$2,531.90","$31.90"],
+["YS5-2","24 Mar 2027","$282","$2,661.80","$161.80"],
+["YS5-3","18 Apr – 2 May 2027","$353","$2,696.50","$196.50"],
+["YS5-4","9 – 19 May 2027","$424","$2,634.60","$134.60"],
+["YS5-5","26 May – 6 Jun 2027","$495","$2,623.80","$123.80"],
+["YS5-6","13 – 21 Jun 2027","$566","$2,564.70","$64.70"],
+["YS5-7","28 Jun – 5 Jul 2027","$637","$2,803.80","$303.80"],
+["YS5-8","12 – 19 Jul 2027","$708","$2,845.50","$345.50"],
+["YS5-9","26 Jul – 1 Aug 2027","$779","$2,590.40","$90.40"],
+["YS5-10","8 – 12 Aug 2027","$850","$2,534.10","$34.10"],
+["YS5-11","19 – 24 Aug 2027","$921","$2,676.60","$176.60"],
+["YS5-12","31 Aug – 5 Sep 2027","$992","$3,017.90","$517.90"],
+["YS5-13","12 – 15 Sep 2027","$1,063","$3,558.00","$1,058.00"],
+["YS5-14","22 – 27 Sep 2027","$1,134","$4,296.90","$1,796.90"],
+["YS5-15","4 – 6 Oct 2027","$1,205","$5,234.60","$2,734.60"],
+["YS5-16","13 – 17 Oct 2027","$1,276","$6,371.10","$3,871.10"],
+["YS5-17","24 – 26 Oct 2027","$1,347","$7,706.40","$5,206.40"],
+["YS5-18","2 – 4 Nov 2027","$1,418","$9,240.50","$6,740.50"]
+];
+const body=document.getElementById('rows'), search=document.getElementById('search'), count=document.getElementById('count');
+function render(){const q=search.value.toLowerCase();const rows=data.filter(r=>r.join(' ').toLowerCase().includes(q));body.innerHTML=rows.map((r,i)=>'<tr><td>'+(data.indexOf(r)+1)+' · '+r[0]+'</td><td>'+r[1]+'</td><td class="money">'+r[2]+'</td><td class="money">'+r[3]+'</td><td class="money surplus">'+r[4]+'</td></tr>').join('');count.textContent='Showing '+rows.length+' of 20 accounts'}
+search.addEventListener('input',render);render();
+</script></body></html>
